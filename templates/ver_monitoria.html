@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Monitoria{% endblock %}
+{% block content %}
+<h2>{{ m.titulo }}</h2>
+<div>{{ m.materia }} - Profesor: {{ m.profesor.username }}</div>
+<p>{{ m.descripcion }}</p>
+{% if m.archivo_pdf %}<a class="btn btn-outline-primary" href="{{ url_for('uploaded_file', filename=m.archivo_pdf) }}" target="_blank">Ver PDF</a>{% endif %}
+{% if user.role=='estudiante' %}
+  <hr>
+  <h4>Postularse</h4>
+  <form method="post" enctype="multipart/form-data">
+    <div class="mb-2"><label>Cédula</label><input class="form-control" type="file" name="cedula" accept=".pdf,.jpg,.png" required></div>
+    <div class="mb-2"><label>Hoja de vida</label><input class="form-control" type="file" name="hojadevida" accept=".pdf,.doc,.docx" required></div>
+    <div class="mb-2"><label>Mensaje</label><textarea class="form-control" name="mensaje"></textarea></div>
+    <button class="btn btn-success">Enviar postulación</button>
+  </form>
+{% endif %}
+{% endblock %}

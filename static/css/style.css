@@ -1,0 +1,3 @@
+body { background: #0f1724; color: #e6eef8; }
+.card { background: rgba(255,255,255,0.03); }
+.list-group-item-dark { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.06); color: #e6eef8; }

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Decano{% endblock %}
+{% block content %}
+<h2>Solicitudes pendientes</h2>
+{% if solicitudes %}
+  <div class="list-group">
+    {% for s in solicitudes %}
+      <div class="list-group-item list-group-item-dark">
+        <h5>{{ s.titulo or 'Sin título' }} - {{ s.materia }}</h5>
+        <div>Profesor: {{ s.profesor.username }}</div>
+        <p>{{ s.descripcion }}</p>
+        {% if s.archivo_pdf %}<a class="btn btn-sm btn-outline-primary" href="{{ url_for('uploaded_file', filename=s.archivo_pdf) }}" target="_blank">Ver PDF</a>{% endif %}
+        <form method="post" action="{{ url_for('decano_resolver', mid=s.id) }}" class="mt-2">
+          <button name="accion" value="aceptar" class="btn btn-success btn-sm">Aceptar</button>
+          <button name="accion" value="rechazar" class="btn btn-danger btn-sm">Rechazar</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No hay solicitudes pendientes.</p>
+{% endif %}
+<hr>
+<h3>Monitorías activas</h3>
+{% if monitorias %}
+  <div class="list-group">
+    {% for m in monitorias %}
+      <div class="list-group-item list-group-item-dark">
+        <strong>{{ m.titulo }}</strong> - {{ m.materia }} - Profesor: {{ m.profesor.username }}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No hay monitorías activas.</p>
+{% endif %}
+{% endblock %}

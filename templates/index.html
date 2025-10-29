@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card bg-secondary text-light">
+      <div class="card-body">
+        <h3 class="card-title">Iniciar sesión</h3>
+        <form method="post" action="{{ url_for('login') }}">
+          <div class="mb-2"><input class="form-control" name="username" placeholder="Usuario"></div>
+          <div class="mb-2"><input class="form-control" type="password" name="password" placeholder="Contraseña"></div>
+          <button class="btn btn-primary">Iniciar sesión</button>
+        </form>
+        <hr>
+        <h3 class="card-title">Registro</h3>
+        <form method="post" action="{{ url_for('register') }}">
+          <div class="row">
+            <div class="col"><input class="form-control" name="username" placeholder="Usuario"></div>
+            <div class="col"><input class="form-control" type="password" name="password" placeholder="Contraseña"></div>
+          </div>
+          <div class="mt-2">
+            <label>Rol</label>
+            <select class="form-select" name="role" id="role_select" onchange="toggleCode()">
+              <option value="estudiante">Estudiante</option>
+              <option value="profesor">Profesor</option>
+              <option value="decano">Decano</option>
+            </select>
+          </div>
+          <div class="mt-2" id="code_div" style="display:none;">
+            <input class="form-control" name="code" placeholder="Código alfanumérico (profesor/decano)">
+          </div>
+          <button class="btn btn-success mt-2">Registrarse</button>
+        </form>
+        <script>function toggleCode(){var r=document.getElementById('role_select').value;document.getElementById('code_div').style.display=(r=='profesor'||r=='decano')?'block':'none';}toggleCode();</script>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

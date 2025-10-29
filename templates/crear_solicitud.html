@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Crear solicitud{% endblock %}
+{% block content %}
+<h2>Crear solicitud de monitoría</h2>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-2">
+    <label>Materia</label>
+    <select class="form-select" name="materia">
+      {% for mat in materias %}<option value="{{ mat }}">{{ mat }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="mb-2"><label>Título</label><input class="form-control" name="titulo"></div>
+  <div class="mb-2"><label>Horas</label><input class="form-control" name="horas" type="number" value="10"></div>
+  <div class="mb-2"><label>Descripción</label><textarea class="form-control" name="descripcion" rows="4">{{ plantilla_default }}</textarea></div>
+  <div class="mb-2"><label>Sube el PDF del formato rellenado</label><input class="form-control" type="file" name="archivo_pdf" accept="application/pdf"></div>
+  <button class="btn btn-success">Enviar solicitud</button>
+</form>
+{% endblock %}

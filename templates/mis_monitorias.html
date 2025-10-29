@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Mis Monitorias{% endblock %}
+{% block content %}
+<h2>Mis monitorías como monitor</h2>
+{% if aceptadas %}
+  <div class="list-group">
+    {% for p in aceptadas %}
+      <div class="list-group-item list-group-item-dark">
+        <h5>{{ p.monitoria.titulo }}</h5>
+        <div>Horas cumplidas: {{ p.monitoria.horas_cumplidas }} / {{ p.monitoria.horas_programadas }}</div>
+        <form method="post" enctype="multipart/form-data">
+          <input type="hidden" name="monitoria_id" value="{{ p.monitoria.id }}">
+          <div class="mb-2"><label>Lista de asistencia (pdf/jpg)</label><input class="form-control" type="file" name="archivo_lista" required></div>
+          <div class="mb-2"><label>Horas registradas</label><input class="form-control" name="horas" value="2" type="number" step="0.5"></div>
+          <button class="btn btn-success">Subir lista</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No tienes monitorías donde seas monitor.</p>
+{% endif %}
+{% endblock %}

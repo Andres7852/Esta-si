@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Profesor{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h2>Tus solicitudes</h2>
+  <div><a class="btn btn-outline-light" href="{{ url_for('descargar_formato') }}">Descargar formato (.docx)</a>
+  <a class="btn btn-success" href="{{ url_for('profesor_crear') }}">Crear solicitud</a></div>
+</div>
+{% if monitorias %}
+  <div class="list-group">
+    {% for m in monitorias %}
+      <div class="list-group-item list-group-item-dark d-flex justify-content-between align-items-start">
+        <div>
+          <h5>{{ m.titulo }}</h5>
+          <div>{{ m.materia }} | Estado: <strong>{{ m.estado }}</strong></div>
+          <div>{{ m.descripcion }}</div>
+          {% if m.archivo_pdf %}<div><a href="{{ url_for('uploaded_file', filename=m.archivo_pdf) }}" class="btn btn-sm btn-outline-primary mt-2" target="_blank">Ver PDF</a></div>{% endif %}
+        </div>
+        <div>
+          <a class="btn btn-sm btn-secondary" href="{{ url_for('ver_postulantes', mid=m.id) }}">Ver postulantes</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No tienes solicitudes.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Postulaciones{% endblock %}
+{% block content %}
+<h2>Postulantes para {{ m.titulo }}</h2>
+{% if postulaciones %}
+  <div class="list-group">
+    {% for p in postulaciones %}
+      <div class="list-group-item list-group-item-dark">
+        <div class="d-flex justify-content-between">
+          <div><strong>{{ p.estudiante.username }}</strong> - Estado: {{ p.estado }} - {{ p.created_at }}</div>
+          <div>
+            {% if p.archivo_cedula %}<a class="btn btn-sm btn-outline-primary" href="{{ url_for('uploaded_file', filename=p.archivo_cedula) }}" target="_blank">Cédula</a>{% endif %}
+            {% if p.archivo_hojadevida %}<a class="btn btn-sm btn-outline-primary" href="{{ url_for('uploaded_file', filename=p.archivo_hojadevida) }}" target="_blank">Hoja de vida</a>{% endif %}
+          </div>
+        </div>
+        <p>{{ p.mensaje }}</p>
+        <form method="post" action="{{ url_for('resolver_postulacion', pid=p.id) }}">
+          <button name="accion" value="aceptar" class="btn btn-success btn-sm">Aceptar</button>
+          <button name="accion" value="rechazar" class="btn btn-danger btn-sm">Rechazar</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No hay postulantes.</p>
+{% endif %}
+{% endblock %}
